@@ -76,6 +76,8 @@ test('serves the JoaquinGPT interface and safe provider configuration', async ()
   assert.equal(page.status, 200);
   assert.match(page.headers.get('content-type'), /text\/html/);
   assert.match(await page.text(), /Good to have/);
+  assert.equal((await fetch(`${origin}/styles.css`)).status, 200);
+  assert.equal((await fetch(`${origin}/app.js`)).status, 200);
   const config = await fetch(`${origin}/api/config`).then((response) => response.json());
   assert.deepEqual(config, { configured: true, model: 'test-model', provider: 'Local model' });
   assert.equal(JSON.stringify(config).includes('test-key'), false);

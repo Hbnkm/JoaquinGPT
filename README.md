@@ -30,16 +30,17 @@ Open [http://localhost:3000](http://localhost:3000). The API key is read only by
 
 ## Deploy to Vercel
 
-This repository includes `vercel.json` and serverless API routes under `api/`, so Vercel does not try to run the custom local Node server as a serverless function.
+The app uses Vercel's standard layout: static files (`index.html`, `app.js`, and `styles.css`) live at the repository root, and serverless functions live in `api/`. Vercel automatically serves the root page and maps `/api/config` and `/api/chat` to their function files. `vercel.json` only sets the chat function's maximum duration; there are no custom build or route rules.
 
-1. Import this repository into Vercel and leave the **Root Directory** set to the repository root.
-2. In **Project → Settings → Environment Variables**, add:
+1. Import this repository into Vercel and set **Root Directory** to the repository root (`.`), not a subfolder.
+2. Leave **Build Command** and **Output Directory** at their defaults/blank for this plain static site with API functions.
+3. In **Project → Settings → Environment Variables**, add:
    - `OPENAI_API_KEY` — your provider's secret key.
    - `OPENAI_BASE_URL` — for OpenAI, `https://api.openai.com/v1` (optional if using the default).
    - `OPENAI_MODEL` — a model your account can access (optional; default is `gpt-4o-mini`).
-3. Choose the environments where those variables should apply, save, then **redeploy** so the new values take effect.
+4. Choose the environments where those variables should apply, save, then **redeploy** so the new values take effect.
 
-Vercel builds the static chat UI and the `/api/config` and `/api/chat` Node functions. Do **not** add the provider key to frontend code or a `NEXT_PUBLIC_` variable. A local Ollama server on your laptop is not reachable from Vercel; for the deployed app, use a hosted provider or a securely reachable API endpoint. The app is not connected until the environment variables are configured.
+Vercel serves the chat UI and the `/api/config` and `/api/chat` Node functions. Do **not** add the provider key to frontend code or a `NEXT_PUBLIC_` variable. A local Ollama server on your laptop is not reachable from Vercel; for the deployed app, use a hosted provider or a securely reachable API endpoint. The app is not connected until the environment variables are configured.
 
 ## Use a local model with Ollama
 
