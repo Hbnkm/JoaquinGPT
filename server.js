@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { getConfig, handleChat } from './lib/ai.js';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
-const PUBLIC = join(ROOT, 'public');
+const STATIC_FILES = new Set(['index.html', 'app.js', 'styles.css']);
 
 // A tiny .env reader keeps local development dependency-free. Shell variables win.
 try {
@@ -41,9 +41,9 @@ const server = http.createServer(async (req, res) => {
 
   let pathname;
   try { pathname = decodeURIComponent(url.pathname); } catch { return sendJson(res, 400, { error: 'Invalid URL.' }); }
-  const relative = pathname === '/' ? 'index.html' : normalize(pathname).replace(/^([/\\]|\.\.(?:[/\\]|$))+/, '');
-  const file = join(PUBLIC, relative);
-  if (!file.startsWith(`${PUBLIC}/`)) return sendJson(res, 403, { error: 'Forbidden.' });
+  const relative = pathname === '/' ? 'index.html' : normalize(pathname).replace(/^[/\\]+/, '');
+  if (!STATIC_FILES.has(relative)) return sendJson(res, 404, { error: 'File not found.' });
+  const file = join(ROOT, relative);
   try {
     const content = await readFile(file);
     res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' });
