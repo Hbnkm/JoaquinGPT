@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  <meta name="description" content="JoaquinGPT — a thoughtful AI assistant, ready when you are.">
+  <title>JoaquinGPT — Your AI, in its element</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top">
+        <a class="brand" href="/" aria-label="JoaquinGPT home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 18.8 12l8.7 4-8.7 3.8L16 28.5l-2.8-8.7L4.5 16l8.7-4L16 3.5Z" fill="currentColor"/><circle cx="25" cy="7" r="2" fill="currentColor"/></svg></span>
+          <span class="brand-name">Joaquin<span>GPT</span></span>
+        </a>
+        <button class="icon-button new-chat-icon" id="new-chat" title="New chat" aria-label="Start a new chat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <button class="new-chat-button" id="new-chat-wide"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New chat</span><kbd>⌘ K</kbd></button>
+      <div class="history-wrap">
+        <div class="section-label">YOUR SPACE</div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="connection-card" id="connection-card">
+          <span class="connection-dot"></span>
+          <div><strong id="connection-title">Checking connection</strong><span id="connection-subtitle">Just a moment…</span></div>
+          <button id="connection-info" class="info-button" aria-label="Connection details" title="Connection details">i</button>
+        </div>
+        <button class="profile-row" id="about-button"><span class="avatar-mini">J</span><span class="profile-copy"><strong>JoaquinGPT</strong><small>Personal AI assistant</small></span><span class="profile-more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open sidebar"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="model-label"><span class="model-sparkle">✳</span><span>JoaquinGPT</span><span class="model-divider">/</span><span class="model-current" id="model-name">AI assistant</span></div>
+        <button class="top-action" id="share-button" title="Copy conversation link"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg><span>Share</span></button>
+      </header>
+
+      <section class="chat-viewport" id="chat-viewport" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 18.8 12l8.7 4-8.7 3.8L16 28.5l-2.8-8.7L4.5 16l8.7-4L16 3.5Z" fill="currentColor"/><circle cx="25" cy="7" r="2" fill="currentColor"/></svg></div><span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span></div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE MORE HUMAN <span class="eyebrow-line"></span></div>
+          <h1>Good to have<br>you <span>here.</span></h1>
+          <p class="welcome-copy">A fresh perspective, a helping hand, or just<br class="desktop-break"> someone to think out loud with.</p>
+          <div class="suggestion-grid">
+            <button class="suggestion-card" data-prompt="Help me come up with a thoughtful plan for this week — I want to be productive without burning out."><span class="suggestion-icon icon-sun">☼</span><span><strong>Find my rhythm</strong><small>Plan a week that feels good</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion-card" data-prompt="I have an idea I can't quite articulate yet. Help me explore it by asking me a few thoughtful questions."><span class="suggestion-icon icon-spark">✳</span><span><strong>Explore an idea</strong><small>Let's think it through together</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion-card" data-prompt="Teach me something genuinely surprising about the ocean, in a way that makes me want to learn more."><span class="suggestion-icon icon-wave">≈</span><span><strong>Surprise me</strong><small>Something new to learn today</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion-card" data-prompt="Write a small Python function that finds duplicate values in a list, with clear tests and an explanation."><span class="suggestion-icon icon-code">&lt;/&gt;</span><span><strong>Make something</strong><small>Turn a thought into a thing</small></span><span class="suggestion-arrow">↗</span></button>
+          </div>
+        </div>
+        <div id="messages" class="messages" hidden></div>
+      </section>
+
+      <div class="composer-area">
+        <div class="composer-wrap">
+          <form id="chat-form" class="composer">
+            <textarea id="prompt-input" rows="1" placeholder="Ask anything…" aria-label="Message JoaquinGPT" maxlength="30000"></textarea>
+            <div class="composer-tools"><div class="composer-hint"><span class="hint-dot"></span> Here to help, always</div><div class="composer-right"><span class="keyboard-hint">↵ to send</span><button type="submit" class="send-button" id="send-button" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button></div></div>
+          </form>
+          <div class="footnote">JoaquinGPT can make mistakes. Trust, but verify.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+</body>
+</html>
